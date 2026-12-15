@@ -3,7 +3,7 @@
    Structure du fichier :
      1. Initialisation Firebase + état global
      2. Utilitaires (échappement HTML, validation d'URL)
-     3. Chargement Header / Footer + navigation active
+     3. Chargement du header
      4. Mode Sombre / Clair
      5. Header : horloge live + banderole Firestore
      6. Modales de configuration de la banderole
@@ -97,7 +97,7 @@ const ICONE_PAR_DEFAUT = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 
 
 /* ============================================================
-   3. CHARGEMENT HEADER / FOOTER + DÉTECTION DE LA PAGE ACTIVE
+   3. CHARGEMENT DU HEADER
    ============================================================ */
 const domReady = new Promise((resolve) => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resolve);
@@ -106,7 +106,7 @@ const domReady = new Promise((resolve) => {
 
 function loadHTML(id, filename) {
     const target = document.getElementById(id);
-    if (!target) return Promise.resolve(); // page sans ce placeholder (ex: justgo.html)
+    if (!target) return Promise.resolve(); // page sans ce placeholder
     return fetch(filename)
         .then(response => {
             if (!response.ok) throw new Error(`${filename} : HTTP ${response.status}`);
@@ -117,27 +117,13 @@ function loadHTML(id, filename) {
 
 // Résolue quand le header est en place (ou tout de suite s'il n'y en a pas)
 const headerReady = domReady.then(() => {
-    loadHTML('footer-placeholder', 'includes/footer.html').catch(e => console.error(e));
     return loadHTML('header-placeholder', 'includes/header.html')
         .then(() => {
             demarrerHorloge();
-            marquerPageActive();
             majIconeTheme();
         })
         .catch(e => console.error("Erreur de chargement du header :", e));
 });
-
-function marquerPageActive() {
-    const currentPath = window.location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll("header nav a").forEach(link => {
-        if (link.getAttribute("href") === currentPath) {
-            link.className = "px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white shadow";
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.className = "px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg";
-        }
-    });
-}
 
 
 /* ============================================================
