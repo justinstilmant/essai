@@ -64,7 +64,7 @@ body.dock-open #slot-nav{height:var(--dock-h)}
 /* ===== Animation d'ouverture (jouée après la connexion) ===== */
 #intro{position:fixed;inset:0;z-index:90;background:#0b0f19;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .5s}
 #intro.fin{opacity:0;pointer-events:none}
-#intro .logo{width:5rem;height:5rem;object-fit:contain;filter:invert(1) drop-shadow(0 0 18px rgba(59,130,246,.7));animation:intro-logo .9s ease-out both}
+#intro .logo{width:min(22rem,60vw);height:auto;filter:drop-shadow(0 0 22px rgba(59,130,246,.45));animation:intro-logo .9s ease-out both}
 #intro .titre{font-size:1.6rem;font-weight:800;letter-spacing:.04em;text-align:center;animation:intro-logo .9s .25s ease-out both}
 #intro .titre small{display:block;font-size:.8rem;font-weight:500;color:#9ca3af;letter-spacing:.08em}
 #intro .barre{width:min(26rem,70vw);height:4px;border-radius:9999px;background:#1f2937;overflow:hidden}

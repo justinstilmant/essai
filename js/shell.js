@@ -82,7 +82,7 @@
         introJouee = true;
         const el = document.createElement('div');
         el.id = 'intro';
-        el.innerHTML = '<img class="logo" src="https://cdn-icons-png.flaticon.com/512/3202/3202003.png" alt="">' +
+        el.innerHTML = '<img class="logo" src="img/model3.svg" alt="">' +
             '<div class="titre">Justin<small>Model 3 Highland</small></div>' +
             '<div class="barre"><i></i></div>' +
             '<div class="modules"><div class="mod"><span>🧭</span>GPS</div><div class="mod"><span>🎵</span>Média</div><div class="mod"><span>🏡</span>Maison</div><div class="mod"><span>🌤️</span>Météo</div></div>';

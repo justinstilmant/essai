@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" role="img" aria-label="Tesla Model 3 Highland gris foncé">
+<defs>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6f78"/><stop offset=".45" stop-color="#454a52"/><stop offset="1" stop-color="#2a2d33"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3644"/><stop offset="1" stop-color="#10151c"/></linearGradient>
+<radialGradient id="j" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d1d5db"/><stop offset=".7" stop-color="#8b9099"/><stop offset="1" stop-color="#4b5058"/></radialGradient>
+</defs>
+<ellipse cx="202" cy="118" rx="178" ry="7" fill="#000" opacity=".35"/>
+<path d="M30 97 L28 81 C30 71 40 67 58 64 C95 56 130 39 170 35 C205 32 245 37 275 55 L318 63 C345 67 366 73 372 85 L374 97 Z" fill="url(#c)"/>
+<path d="M88 61 C118 47 150 42 176 41 L236 41 C252 43 266 51 274 59 Z" fill="url(#v)"/>
+<path d="M172 41 L170 60" stroke="#2a2d33" stroke-width="3"/>
+<path d="M60 71 C150 59 270 63 350 77" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<path d="M29 80 L42 77" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M352 75 L368 80" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="95" cy="97" r="30" fill="#17191d"/><circle cx="310" cy="97" r="30" fill="#17191d"/>
+<g><circle cx="95" cy="97" r="24" fill="#0c0d0f"/><circle cx="95" cy="97" r="16" fill="url(#j)"/><circle cx="95" cy="97" r="4" fill="#2a2d33"/></g>
+<g><circle cx="310" cy="97" r="24" fill="#0c0d0f"/><circle cx="310" cy="97" r="16" fill="url(#j)"/><circle cx="310" cy="97" r="4" fill="#2a2d33"/></g>
+</svg>
