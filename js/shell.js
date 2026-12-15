@@ -74,6 +74,37 @@
     });
     $('viewer-close').addEventListener('click', () => { $('viewer-frame').src = 'about:blank'; $('viewer').classList.add('hidden'); });
 
+
+    // Animation d'ouverture : jouée une fois par ouverture, juste après la connexion. Un toucher la passe.
+    let introJouee = false;
+    function jouerIntro() {
+        if (introJouee) return;
+        introJouee = true;
+        const el = document.createElement('div');
+        el.id = 'intro';
+        el.innerHTML = '<img class="logo" src="https://cdn-icons-png.flaticon.com/512/3202/3202003.png" alt="">' +
+            '<div class="titre">Justin<small>Model 3 Highland</small></div>' +
+            '<div class="barre"><i></i></div>' +
+            '<div class="modules"><div class="mod"><span>🧭</span>GPS</div><div class="mod"><span>🎵</span>Média</div><div class="mod"><span>🏡</span>Maison</div><div class="mod"><span>🌤️</span>Météo</div></div>';
+        document.body.appendChild(el);
+        const mods = el.querySelectorAll('.mod'), timers = [];
+        const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fermer = () => {
+            timers.forEach(clearTimeout);
+            el.classList.add('fin');
+            setTimeout(() => el.remove(), 600);
+        };
+        el.addEventListener('click', fermer);
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+        mods.forEach((m, i) => timers.push(setTimeout(() => m.classList.add('on'), (reduit ? 0 : 600 + i * 450))));
+        timers.push(setTimeout(fermer, reduit ? 400 : 2700));
+    }
+    const verrou = $('site-lock-screen');
+    if (!verrou && typeof isAdmin !== 'undefined' && isAdmin) jouerIntro();
+    else new MutationObserver((muts, obs) => {
+        if (!document.getElementById('site-lock-screen') && typeof isAdmin !== 'undefined' && isAdmin) { obs.disconnect(); jouerIntro(); }
+    }).observe(document.body, { childList: true });
+
     allerA(location.hash.slice(1) || 'home');
     window.addEventListener('hashchange', () => allerA(location.hash.slice(1)));
 })();
