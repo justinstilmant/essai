@@ -8,6 +8,7 @@
 <script> tailwind.config = { darkMode: 'class' } </script>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/metal.css">
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
@@ -20,10 +21,10 @@
  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-full">
   <div class="lg:col-span-7 grid grid-cols-2 gap-4 auto-rows-[minmax(7rem,1fr)]">
    <button data-go="nav" class="col-span-2 row-span-2 flex flex-col items-start justify-between rounded-2xl bg-blue-600 hover:bg-blue-500 p-6 text-left text-white transition-colors"><span class="text-6xl">🧭</span><span><span class="block text-3xl font-black">Navigation</span><span class="block text-sm text-blue-100">Où allons-nous ?</span></span></button>
-   <button data-fav="domicile" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🏠</span><span><span class="block text-lg font-bold">Domicile</span><span id="home-fav-domicile" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
-   <button data-fav="travail" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">💼</span><span><span class="block text-lg font-bold">Travail</span><span id="home-fav-travail" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
-   <button data-go="media" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🎵</span><span class="text-lg font-bold">Média</span></button>
-   <button data-go="maison" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🏡</span><span class="text-lg font-bold">Maison</span></button>
+   <button data-fav="domicile" class="tile flex flex-col items-start justify-between rounded-2xl p-5 text-left transition-colors"><span class="text-3xl">🏠</span><span><span class="block text-lg font-bold">Domicile</span><span id="home-fav-domicile" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
+   <button data-fav="travail" class="tile flex flex-col items-start justify-between rounded-2xl p-5 text-left transition-colors"><span class="text-3xl">💼</span><span><span class="block text-lg font-bold">Travail</span><span id="home-fav-travail" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
+   <button data-go="media" class="tile flex flex-col items-start justify-between rounded-2xl p-5 text-left transition-colors"><span class="text-3xl">🎵</span><span class="text-lg font-bold">Média</span></button>
+   <button data-go="maison" class="tile flex flex-col items-start justify-between rounded-2xl p-5 text-left transition-colors"><span class="text-3xl">🏡</span><span class="text-lg font-bold">Maison</span></button>
   </div>
   <div class="lg:col-span-5 flex flex-col gap-4">
 <!-- WIDGET MÉTÉO -->

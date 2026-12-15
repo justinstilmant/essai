@@ -1,0 +1,93 @@
+/* ============================================================
+   METAL.CSS — thème « métal brossé » (clair / foncé selon html.dark)
+   Se superpose à Tailwind : ne touche qu'aux couleurs et aux textures.
+   ============================================================ */
+:root{
+ --brush:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.035) 1px 2px,transparent 2px 3px),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 7px);
+ --sheen:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.07) 46%,transparent 62%);
+ --bg:#d9dde2;--b1:#e6e9ed;--b2:#cdd2d8;--p1:#f3f5f7;--p2:#d3d8de;--r1:#c9cfd6;--r2:#b7bec7;
+ --line:#aab2bc;--hi:rgba(255,255,255,.75);--text:#1c2128;--muted:#566070;--accent:#2563eb}
+html.dark{
+ --bg:#121418;--b1:#1b1e23;--b2:#0e1013;--p1:#31353c;--p2:#1d2025;--r1:#3d424a;--r2:#2b2f35;
+ --line:#434952;--hi:rgba(255,255,255,.10);--text:#e8ebef;--muted:#9aa3af}
+html body{background-color:var(--bg);background-image:var(--brush),linear-gradient(180deg,var(--b1),var(--b2));background-attachment:fixed;color:var(--text)}
+/* panneaux */
+html.dark :is(
+.bg-gray-900,
+.dark\:bg-gray-900,
+.bg-gray-900\/95,
+.bg-gray-900\/90,
+.dark\:bg-gray-900\/90,
+.dark\:bg-gray-900\/80,
+.bg-gray-900\/50,
+.dark\:bg-gray-900\/50,
+.dark\:bg-gray-900\/95,
+.tile
+){background-color:var(--p2);background-image:var(--sheen),var(--brush),linear-gradient(180deg,var(--p1),var(--p2));box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.28);color:var(--text)}
+html:not(.dark) :is(
+.bg-white,
+.bg-white\/90,
+.bg-white\/80,
+.bg-white\/50,
+.bg-gray-50,
+.tile
+){background-color:var(--p2);background-image:var(--sheen),var(--brush),linear-gradient(180deg,var(--p1),var(--p2));box-shadow:inset 0 1px 0 var(--hi),0 6px 18px rgba(0,0,0,.28);color:var(--text)}
+/* fonds de base */
+html.dark :is(
+.bg-gray-950,
+.dark\:bg-gray-950,
+.bg-gray-950\/95,
+.dark\:bg-gray-950\/95
+){background-color:var(--bg);background-image:var(--brush),linear-gradient(180deg,var(--b1),var(--b2));color:var(--text)}
+html:not(.dark) :is(
+.bg-gray-100
+){background-color:var(--bg);background-image:var(--brush),linear-gradient(180deg,var(--b1),var(--b2));color:var(--text)}
+/* éléments en relief (champs, boutons secondaires) */
+html.dark :is(
+.bg-gray-800,
+.dark\:bg-gray-800,
+.dark\:bg-gray-700,
+.bg-gray-700
+){background-color:var(--r2);background-image:var(--brush),linear-gradient(180deg,var(--r1),var(--r2));box-shadow:inset 0 1px 0 var(--hi);color:var(--text)}
+html:not(.dark) :is(
+.bg-gray-200
+){background-color:var(--r2);background-image:var(--brush),linear-gradient(180deg,var(--r1),var(--r2));box-shadow:inset 0 1px 0 var(--hi);color:var(--text)}
+/* liserés */
+html.dark :is(
+.border-gray-800,
+.dark\:border-gray-800,
+.border-gray-700,
+.dark\:border-gray-700
+){border-color:var(--line)}
+html:not(.dark) :is(
+.border-gray-200,
+.border-gray-300,
+.border-gray-100
+){border-color:var(--line)}
+
+/* champs de saisie */
+html input,html select{color:var(--text)}
+html input::placeholder{color:var(--muted)}
+/* accent : bleu acier */
+html .bg-blue-600{background-image:linear-gradient(180deg,#4b8bf7,#1d4ed8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(37,99,235,.35)}
+/* parties écrites en dur dans style.css / shell.js / media.js */
+html #tabbar{background-color:var(--p2);background-image:var(--sheen),var(--brush),linear-gradient(180deg,var(--p1),var(--p2));border-top:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 -6px 18px rgba(0,0,0,.25)}
+html #tabbar .tab{color:var(--muted)}
+html #tabbar .tab.active{color:var(--text);background:linear-gradient(180deg,rgba(59,130,246,.28),rgba(59,130,246,.06));border-top-color:#3b82f6}
+html .rbtn{background-color:var(--r2);background-image:var(--brush),linear-gradient(180deg,var(--r1),var(--r2));color:var(--text);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 4px 10px rgba(0,0,0,.35)}
+html .rbtn:hover{filter:brightness(1.1)}
+html #dock-media{background:var(--bg)}
+html #dock-media>section{background-color:var(--p2);background-image:var(--brush),linear-gradient(180deg,var(--p1),var(--p2));color:var(--text);border:1px solid var(--line)}
+html #dock-media .bar{background:var(--r2);background-image:var(--brush),linear-gradient(180deg,var(--r1),var(--r2))}
+html #dock-media .bar button,html #dock-media .bar select,html #dock-media .bar input{background:var(--p2);color:var(--text);border:1px solid var(--line)}
+html #dock-media .on{background:var(--accent)!important;color:#fff!important}
+html #dock-media .st{border-bottom-color:var(--line)}
+html #intro{background-color:var(--bg);background-image:var(--brush),linear-gradient(180deg,var(--b1),var(--b2));color:var(--text)}
+html #intro .barre{background:var(--r2)}
+html #intro .mod{color:var(--muted)}
+html #intro .mod.on{color:var(--text)}
+html #viewer{color:var(--text)}
+html #viewer-open{background:var(--r2);color:var(--text)}
+html .tile{border:1px solid var(--line)}
+html .tile:hover{filter:brightness(1.08)}
+html .tile .text-gray-400{color:var(--muted)}
