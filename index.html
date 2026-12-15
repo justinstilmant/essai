@@ -1,58 +1,31 @@
 <!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Mon Dashboard</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-    <script> tailwind.config = { darkMode: 'class' } </script>
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-    <!-- SortableJS (glisser-déposer des raccourcis) -->
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-    <!-- Les styles de banderole (marquee / rainbow / neon) sont désormais
-         centralisés dans css/style.css : plus besoin de les dupliquer ici. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Justin · Tesla</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+<script> tailwind.config = { darkMode: 'class' } </script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 </head>
-<body class="bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 h-screen overflow-hidden flex flex-col font-sans transition-colors duration-200">
-
-    <!-- Emplacement réservé pour le Header commun -->
-    <div id="header-placeholder"></div>
-
-    <!-- Contenu spécifique à cette page -->
-    <main class="flex-1 relative min-h-0">
-        <!-- Fond : le dashboard Home Assistant en plein écran -->
-        <iframe id="ha-frame" title="Home Assistant" class="absolute inset-0 w-full h-full border-0 bg-gray-900" allow="fullscreen"></iframe>
-
-        <!-- Saisie de l'adresse du dashboard (première utilisation) -->
-        <div id="ha-setup" class="hidden absolute inset-0 z-10 bg-gray-950/95 flex items-center justify-center p-4">
-            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-3 text-sm text-gray-300">
-                <h2 class="text-lg font-bold text-white">🏠 Adresse de ton dashboard Home Assistant</h2>
-                <input id="ha-url-input" type="text" placeholder="https://ton-ha.ts.net/lovelace/0"
-                    class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white outline-none focus:border-blue-500">
-                <p id="ha-setup-error" class="hidden text-xs text-red-400"></p>
-                <p class="text-xs text-gray-400">Si l'écran reste vide, Home Assistant interdit l'affichage dans un autre site. Dans <code>configuration.yaml</code> :</p>
-                <pre class="bg-gray-800 rounded-lg p-2 text-xs text-emerald-300">http:\n  use_x_frame_options: false</pre>
-                <div class="flex gap-2">
-                    <button id="ha-setup-cancel" class="hidden flex-1 bg-gray-800 hover:bg-gray-700 py-2 rounded-lg font-semibold">Annuler</button>
-                    <button id="ha-setup-save" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-lg font-semibold">Enregistrer</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Boutons flottants -->
-        <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
-            <button id="btn-widgets" class="bg-gray-900/90 hover:bg-gray-800 text-white px-4 py-3 rounded-full shadow-lg text-sm font-semibold backdrop-blur border border-gray-700">🧩 Widgets</button>
-            <button id="btn-ha-reload" class="bg-gray-900/90 hover:bg-gray-800 text-white w-12 h-12 rounded-full shadow-lg backdrop-blur border border-gray-700" title="Recharger">🔄</button>
-            <a id="btn-ha-open" target="_blank" rel="noopener noreferrer" class="bg-gray-900/90 hover:bg-gray-800 text-white w-12 h-12 rounded-full shadow-lg backdrop-blur border border-gray-700 flex items-center justify-center" title="Ouvrir dans un onglet">↗</a>
-            <button id="btn-ha-config" class="bg-gray-900/90 hover:bg-gray-800 text-white w-12 h-12 rounded-full shadow-lg backdrop-blur border border-gray-700" title="Changer l'adresse">⚙️</button>
-        </div>
-
-        <!-- Panneau Widgets (météo + raccourcis) -->
-        <aside id="widgets-panel" class="hidden absolute bottom-20 left-4 z-20 w-[28rem] max-w-[92vw] max-h-[75%] overflow-y-auto bg-gray-100/95 dark:bg-gray-950/95 backdrop-blur rounded-2xl shadow-2xl border border-gray-300 dark:border-gray-800 p-4 flex flex-col gap-4">
+<body class="bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 h-screen overflow-hidden flex flex-col font-sans">
+<div id="header-placeholder"></div>
+<main id="stage" class="flex-1 relative min-h-0">
+<section id="screen-home" class="screen overflow-y-auto p-4" aria-label="Accueil">
+ <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-full">
+  <div class="lg:col-span-7 grid grid-cols-2 gap-4 auto-rows-[minmax(7rem,1fr)]">
+   <button data-go="nav" class="col-span-2 row-span-2 flex flex-col items-start justify-between rounded-2xl bg-blue-600 hover:bg-blue-500 p-6 text-left text-white transition-colors"><span class="text-6xl">🧭</span><span><span class="block text-3xl font-black">Navigation</span><span class="block text-sm text-blue-100">Où allons-nous ?</span></span></button>
+   <button data-fav="domicile" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🏠</span><span><span class="block text-lg font-bold">Domicile</span><span id="home-fav-domicile" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
+   <button data-fav="travail" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">💼</span><span><span class="block text-lg font-bold">Travail</span><span id="home-fav-travail" class="block text-xs text-gray-400 truncate max-w-[14rem]">Définir l'adresse</span></span></button>
+   <button data-go="media" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🎵</span><span class="text-lg font-bold">Média</span></button>
+   <button data-go="maison" class="flex flex-col items-start justify-between rounded-2xl border border-gray-800 bg-gray-900 hover:bg-gray-800 p-5 text-left transition-colors"><span class="text-3xl">🏡</span><span class="text-lg font-bold">Maison</span></button>
+  </div>
+  <div class="lg:col-span-5 flex flex-col gap-4">
 <!-- WIDGET MÉTÉO -->
 <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
     
@@ -83,22 +56,173 @@
     </div>
 
 </div>
-<div class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-        <span class="text-xl">🔗</span>
-        <h3 class="text-lg font-bold">Mes raccourcis</h3>
+
+   <div class="flex items-center justify-between"><h3 class="text-lg font-bold">Mes raccourcis</h3>
+    <button onclick="openAddShortcutModal('justin_shortcuts')" class="admin-only px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">➕ Ajouter un raccourci</button></div>
+   <div id="shortcuts-grid" class="grid grid-cols-3 gap-3 min-h-[150px]"></div>
+  </div>
+ </div>
+</section>
+<section id="screen-nav" class="screen" aria-label="Navigation"><div class="flex flex-col h-full">
+ <div id="nav-map" class="relative flex-1 min-h-0 overflow-hidden">
+<!-- 2. LA CARTE PLEIN ÉCRAN -->
+    <div id="map" class="absolute inset-0 z-0"></div>
+
+    <!-- 3. BARRE DE RECHERCHE & BOUTONS HAUT -->
+    <div id="search-wrap" class="absolute top-3 left-4 z-30">
+        <div class="flex items-center gap-2">
+            <input type="text" id="search-input" autocomplete="off" placeholder="Où allons-nous ?" class="bg-white/90 dark:bg-gray-900/90 backdrop-blur border border-gray-300 dark:border-gray-700 rounded-xl px-4 py-3 text-sm shadow-lg outline-none w-72 text-gray-900 dark:text-white focus:border-blue-500">
+            <button onclick="rechercherDestination()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-3 rounded-xl text-sm font-semibold shadow-lg transition-colors">Go</button>
+        </div>
+        <div id="search-suggest" class="hidden mt-1 w-[min(26rem,92vw)] bg-gray-900/95 text-white rounded-xl shadow-2xl overflow-hidden"></div>
     </div>
-    <button onclick="openAddShortcutModal('justin_shortcuts')" class="admin-only px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer shadow-sm flex items-center gap-1.5"><span>➕</span> Ajouter un raccourci</button>
-</div>
-<div id="shortcuts-grid" class="grid grid-cols-3 gap-3 min-h-[150px]"></div>
-        </aside>
-    </main>
 
-    <!-- Emplacement réservé pour le Footer commun -->
-    <div id="footer-placeholder"></div>
+    <!-- Barre de boutons sur le bord droit (repliable avec ☰) -->
+    <div id="rail" class="absolute right-2 top-3 z-10 flex flex-col items-end gap-2" style="max-height:calc(100% - 9rem)">
+        <button id="rail-toggle" class="rbtn" title="Afficher / masquer les boutons">☰</button>
+        <div id="rail-items" class="flex flex-col gap-2 overflow-y-auto pr-0.5">
+            <button onclick="openApiModal()" class="rbtn" title="Configurer les clés API">⚙️</button>
+            <button id="btn-recenter" onclick="recentrer()" class="rbtn hidden" style="background:#2563eb" title="Recentrer">📍</button>
+            <button onclick="basculerTrafic()" class="rbtn" title="Circulation">🚦</button>
+            <button onclick="basculerSuperchargeurs()" class="rbtn" title="Afficher/masquer les Superchargeurs">⚡</button>
+            <button id="btn-waze" onclick="basculerWaze()" class="rbtn" title="Alertes Waze (police, accidents, dangers)">🚓</button>
+            <button id="btn-mute" class="rbtn" title="Voix">🔊</button>
+            <button id="btn-stop" class="rbtn" style="background:#dc2626" title="Arrêter la navigation">⏹</button>
+        </div>
+    </div>
 
-    <!-- Script principal partagé -->
-    <script src="js/main.js"></script>
-    <script src="js/home-bg.js"></script>
+    <!-- 4. VITESSE, PANNEAU DE SIGNALISATION & FAVORIS (Bas à gauche) -->
+    <div class="absolute bottom-6 left-6 z-10 flex items-end gap-4">
+        <!-- Compteur de vitesse -->
+        <div id="speedometer" class="w-24 h-24 rounded-full bg-white/90 dark:bg-gray-900/90 border-4 border-gray-300 dark:border-gray-700 flex flex-col items-center justify-center shadow-2xl transition-all relative">
+            <span id="current-speed" class="text-2xl font-black">0</span>
+            <span class="text-[10px] text-gray-500 uppercase tracking-wider">km/h</span>
+            
+            <!-- Panneau de limitation de vitesse (Style Tesla) -->
+            <div id="speed-limit-sign" style="border:5px solid #dc2626" class="absolute -top-4 -right-4 hidden items-center justify-center w-14 h-14 bg-white rounded-full shadow-lg font-black text-gray-900 text-lg">
+                <span id="speed-limit-value">50</span>
+            </div>
+        </div>
+
+       <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-1">
+                <button onclick="naviguerVersFavori('domicile')" class="flex-1 bg-white/90 dark:bg-gray-900/90 hover:bg-gray-200 dark:hover:bg-gray-800 backdrop-blur border border-gray-300 dark:border-gray-700 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-lg flex items-center gap-1.5 transition-colors">
+                    <span>🏠</span> <span id="label-domicile">Domicile</span>
+                </button>
+                <button onclick="configurerFavori('domicile')" class="bg-white/90 dark:bg-gray-900/90 hover:bg-gray-200 dark:hover:bg-gray-800 backdrop-blur border border-gray-300 dark:border-gray-700 p-1.5 rounded-xl text-xs shadow-lg transition-colors" title="Définir l'adresse">✏️</button>
+            </div>
+            <div class="flex items-center gap-1">
+                <button onclick="naviguerVersFavori('travail')" class="flex-1 bg-white/90 dark:bg-gray-900/90 hover:bg-gray-200 dark:hover:bg-gray-800 backdrop-blur border border-gray-300 dark:border-gray-700 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-lg flex items-center gap-1.5 transition-colors">
+                    <span>💼</span> <span id="label-travail">Travail</span>
+                </button>
+                <button onclick="configurerFavori('travail')" class="bg-white/90 dark:bg-gray-900/90 hover:bg-gray-200 dark:hover:bg-gray-800 backdrop-blur border border-gray-300 dark:border-gray-700 p-1.5 rounded-xl text-xs shadow-lg transition-colors" title="Définir l'adresse">✏️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Choix de l'itinéraire (alternatives) -->
+    <div id="route-choice" class="hidden absolute top-20 left-4 z-20 w-80 max-w-[92vw] bg-gray-900/95 text-white rounded-2xl shadow-2xl p-3 flex flex-col gap-2">
+        <div class="text-xs font-bold text-gray-300">Choisis ton itinéraire</div>
+        <div id="route-cards" class="flex flex-col gap-2"></div>
+        <button id="route-go" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl text-sm">🚀 Démarrer</button>
+    </div>
+
+    <!-- Bandeau de guidage (manœuvre suivante) -->
+    <div id="nav-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-gray-900/95 text-white rounded-2xl shadow-2xl px-6 py-3 flex items-center gap-5 max-w-[92vw]">
+        <span id="nav-arrow" class="text-5xl leading-none">⬆️</span>
+        <div>
+            <div id="nav-dist" class="text-3xl font-black">--</div>
+            <div id="nav-text" class="text-sm text-gray-300">--</div>
+        </div>
+    </div>
+
+    <!-- Temps restant / distance / arrivée -->
+    <div id="nav-eta" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-10 bg-gray-900/95 text-white rounded-2xl shadow-2xl px-5 py-2 flex items-center gap-4 text-sm font-semibold">
+        <span id="eta-time">--</span><span class="text-gray-500">·</span>
+        <span id="eta-dist">--</span><span class="text-gray-500">·</span>
+        <span>🏁 <span id="eta-arrival">--:--</span></span>
+    </div>
+
+    <!-- 5. ENCART D'INFORMATIONS ROUTE (Bas à droite) -->
+    <div class="absolute bottom-4 right-2 z-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur border border-gray-300 dark:border-gray-700 rounded-2xl p-3 shadow-2xl w-72 flex flex-col gap-2 text-xs transition-colors">
+        <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-2">
+            <span class="font-bold flex items-center gap-1.5"><span>📊</span> Infos Navigation</span>
+        </div>
+        <div class="flex flex-col gap-1.5 text-gray-600 dark:text-gray-300">
+            <div class="flex justify-between">
+                <span>Itinéraire :</span>
+                <span id="info-route" class="font-semibold text-gray-900 dark:text-white">En attente de destination</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Trafic :</span>
+                <span id="info-traffic" class="font-semibold">—</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Incidents :</span>
+                <span id="info-incidents" class="font-semibold text-gray-900 dark:text-white">—</span>
+            </div>
+            <div class="flex justify-between gap-2">
+                <span>⚡ Supercharger :</span>
+                <span id="info-charge" class="font-semibold text-gray-900 dark:text-white text-right truncate">—</span>
+            </div>
+            <div class="flex justify-between gap-2">
+                <span>🚓 Waze :</span>
+                <span id="info-waze" class="font-semibold text-gray-500 text-right truncate">Désactivé</span>
+            </div>
+            <div class="flex justify-between gap-2">
+                <span>🔊 Voix :</span>
+                <span id="info-voix" class="font-semibold text-right truncate">—</span>
+            </div>
+        </div>
+    </div>
+
+    
+ </div><div id="slot-nav"></div></div></section>
+<section id="screen-media" class="screen flex flex-col" aria-label="Média">
+ <div class="flex items-center justify-between px-4 pt-3"><h2 class="font-bold">Raccourcis média</h2>
+  <button onclick="openAddShortcutModal('justin_multimedia_shortcuts')" class="admin-only px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">➕ Ajouter un raccourci</button></div>
+ <div id="multimedia-grid" class="grid grid-flow-col auto-cols-[7rem] gap-3 overflow-x-auto p-4 min-h-[8.5rem]"></div>
+ <div id="slot-media" class="flex-1 min-h-0"></div></section>
+<section id="screen-maison" class="screen bg-gray-900" aria-label="Maison">
+<iframe id="ha-frame" title="Home Assistant" class="absolute inset-0 w-full h-full border-0 bg-gray-900" allow="fullscreen"></iframe>
+
+        <!-- Saisie de l'adresse du dashboard (première utilisation) -->
+        <div id="ha-setup" class="hidden absolute inset-0 z-10 bg-gray-950/95 flex items-center justify-center p-4">
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-3 text-sm text-gray-300">
+                <h2 class="text-lg font-bold text-white">🏠 Adresse de ton dashboard Home Assistant</h2>
+                <input id="ha-url-input" type="text" placeholder="https://ton-ha.ts.net/lovelace/0"
+                    class="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-white outline-none focus:border-blue-500">
+                <p id="ha-setup-error" class="hidden text-xs text-red-400"></p>
+                <p class="text-xs text-gray-400">Si l'écran reste vide, Home Assistant interdit l'affichage dans un autre site. Dans <code>configuration.yaml</code> :</p>
+                <pre class="bg-gray-800 rounded-lg p-2 text-xs text-emerald-300">http:\n  use_x_frame_options: false</pre>
+                <div class="flex gap-2">
+                    <button id="ha-setup-cancel" class="hidden flex-1 bg-gray-800 hover:bg-gray-700 py-2 rounded-lg font-semibold">Annuler</button>
+                    <button id="ha-setup-save" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-lg font-semibold">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+        
+<div class="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+  <button id="btn-ha-reload" class="rbtn" title="Recharger">🔄</button>
+  <a id="btn-ha-open" target="_blank" rel="noopener noreferrer" class="rbtn" title="Ouvrir dans un onglet">↗</a>
+  <button id="btn-ha-config" class="rbtn" title="Changer l'adresse">⚙️</button></div></section>
+<button id="mini-nav" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 bg-gray-900/95 border border-gray-700 text-white rounded-2xl shadow-2xl px-5 py-2 flex items-center gap-4">
+ <span id="mini-arrow" class="text-3xl">⬆️</span><span class="text-left"><span id="mini-dist" class="block text-xl font-black">--</span><span id="mini-text" class="block text-xs text-gray-300">--</span></span></button>
+<div id="viewer" class="hidden absolute inset-0 z-40 flex flex-col bg-gray-950">
+ <div class="flex items-center gap-3 px-4 py-2 bg-gray-900 border-b border-gray-800"><b id="viewer-title" class="flex-1 truncate"></b>
+  <a id="viewer-open" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-gray-800 text-sm">↗ Ouvrir dehors</a>
+  <button id="viewer-close" class="px-4 py-2 rounded-xl bg-red-600 text-sm font-semibold">✕ Fermer</button></div>
+ <iframe id="viewer-frame" title="Raccourci" class="flex-1 w-full border-0 bg-white" allow="fullscreen; autoplay"></iframe></div>
+</main>
+<nav id="tabbar" aria-label="Navigation principale"><button data-tab="home" data-go="home" class="tab"><span class="text-2xl">🏠</span><span class="text-xs font-semibold">Accueil</span></button><button data-tab="nav" data-go="nav" class="tab"><span class="text-2xl">🧭</span><span class="text-xs font-semibold">Navigation</span></button><button data-tab="media" data-go="media" class="tab"><span class="text-2xl">🎵</span><span class="text-xs font-semibold">Média</span></button><button data-tab="maison" data-go="maison" class="tab"><span class="text-2xl">🏡</span><span class="text-xs font-semibold">Maison</span></button></nav>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home-bg.js"></script>
+<script src="js/justgo.js"></script>
+<script src="js/radars.js"></script>
+<script src="js/wazealerts.js"></script>
+<script src="js/media.js"></script>
+<script src="js/shell.js"></script>
 </body>
 </html>

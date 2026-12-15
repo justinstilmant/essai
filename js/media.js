@@ -11,10 +11,7 @@
     const st = document.createElement('style');
     st.textContent = `
     :root{--dock-h:0px} body.dock-open{--dock-h:min(36vh,340px)}
-    body.dock-open #map{bottom:var(--dock-h)}
-    body.dock-open .bottom-6{bottom:calc(var(--dock-h) + 1.5rem)!important}
-    #dock-media{position:fixed;left:0;right:0;bottom:0;height:var(--dock-h);z-index:30;display:none;gap:8px;padding:8px;background:#0b0f19}
-    body.dock-open #dock-media{display:flex}
+    #dock-media{position:fixed;z-index:25;display:flex;visibility:hidden;gap:8px;padding:8px;background:#0b0f19}
     #dock-media>section{flex:1;min-width:0;display:flex;flex-direction:column;background:#111827;border-radius:14px;overflow:hidden;color:#fff;font-size:12px}
     #dock-media .bar{display:flex;gap:6px;padding:6px;background:#1f2937;align-items:center}
     #dock-media .bar button,#dock-media .bar select,#dock-media .bar input{background:#374151;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;border:0;outline:0}
@@ -43,7 +40,7 @@
     let init = false;
     function appliquer() {
         document.body.classList.toggle('dock-open', ouvert());
-        if (ouvert() && !init) { init = true; onglet('rp'); chargerSpotify(localStorage.getItem('sp_url')); }
+        if (!init) { init = true; onglet('rp'); chargerSpotify(localStorage.getItem('sp_url')); }
         setTimeout(() => { try { map.resize(); } catch (e) {} }, 60);
     }
     const bt = document.createElement('button');

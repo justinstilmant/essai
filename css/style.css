@@ -47,3 +47,16 @@
 body:not(.is-admin) .admin-only {
     display: none !important;
 }
+
+/* ===== Page unique : écrans + barre du bas ===== */
+:root{--tab-h:4.75rem}
+.rbtn{width:2.5rem;height:2.5rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;background:rgba(17,24,39,.92);color:#fff;border:1px solid #374151;box-shadow:0 4px 10px rgba(0,0,0,.4);flex-shrink:0;cursor:pointer}
+.rbtn:hover{background:#1f2937}
+.screen{position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
+.screen.active{visibility:visible;opacity:1;pointer-events:auto}
+#tabbar{display:flex;height:var(--tab-h);padding-bottom:env(safe-area-inset-bottom,0px);background:#0b0f19;border-top:1px solid #1f2937;flex-shrink:0}
+#tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9ca3af;border-top:3px solid transparent}
+#tabbar .tab.active{color:#fff;background:rgba(37,99,235,.18);border-top-color:#3b82f6}
+#tabbar .tab:focus-visible{outline:2px solid #60a5fa;outline-offset:-4px}
+#slot-nav{height:0;flex-shrink:0}
+body.dock-open #slot-nav{height:var(--dock-h)}

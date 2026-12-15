@@ -49,7 +49,6 @@ onAppReady(() => {
     cancel.addEventListener('click', () => setup.classList.add('hidden'));
     document.getElementById('btn-ha-config').addEventListener('click', () => afficherSetup(!!url));
     document.getElementById('btn-ha-reload').addEventListener('click', () => { if (url) { frame.src = 'about:blank'; setTimeout(() => { frame.src = url; }, 50); } });
-    document.getElementById('btn-widgets').addEventListener('click', () => document.getElementById('widgets-panel').classList.toggle('hidden'));
 
     // Affichage immédiat avec l'adresse locale, puis synchro avec Firestore
     const local = localStorage.getItem('ha_url') || '';
