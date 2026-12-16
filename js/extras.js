@@ -192,4 +192,16 @@
     majParking(); document.addEventListener('click', () => setTimeout(majParking, 300));
     const tp = document.querySelector('[data-parking]');
     if (tp) tp.addEventListener('click', () => { const p = get('parking', null); if (!p) return toast("Aucune position enregistrée : va sur la carte et touche 🅿️"); allerA('nav'); naviguerVers('Ma voiture', p.lat, p.lon); });
+    /* ---------- 9. Lecteur sur la carte : boutons Réduire / Rouvrir ---------- */
+    const basculerLecteur = () => { const b = document.querySelector('button[title="Afficher/masquer radio et Spotify"]'); if (b) b.click(); };
+    const dock = $('dock-media');
+    if (dock) {
+        const r = document.createElement('button');
+        r.id = 'dock-reduire'; r.type = 'button'; r.textContent = '▾ Réduire'; r.addEventListener('click', basculerLecteur); dock.appendChild(r);
+    }
+    const nm = $('nav-map');
+    if (nm) {
+        const o = document.createElement('button');
+        o.id = 'dock-rouvrir'; o.type = 'button'; o.textContent = '▴ 🎵 Radio'; o.addEventListener('click', basculerLecteur); nm.appendChild(o);
+    }
 })();
