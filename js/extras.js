@@ -231,4 +231,23 @@
         const o = document.createElement('button');
         o.id = 'dock-rouvrir'; o.type = 'button'; o.textContent = '▴ 🎵 Radio'; o.addEventListener('click', basculerLecteur); nm.appendChild(o);
     }
+    /* ---------- 10. Widget Google Agenda (accueil) ---------- */
+    const af = $('agenda-frame'), ap = $('agenda-setup');
+    const agendas = () => (localStorage.getItem('agenda_src') || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+    function majAgenda() {
+        const l = agendas();
+        if (!l.length) { af.classList.add('hidden'); ap.classList.remove('hidden'); return; }
+        ap.classList.add('hidden'); af.classList.remove('hidden');
+        const u = 'https://calendar.google.com/calendar/embed?' + l.map((s) => 'src=' + encodeURIComponent(s)).join('&') +
+            '&ctz=Europe%2FBrussels&mode=AGENDA&hl=fr&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&bgcolor=%23ffffff';
+        if (af.getAttribute('src') !== u) af.src = u;
+    }
+    if (af && ap) {
+        $('agenda-reglage').addEventListener('click', () => { $('agenda-input').value = agendas().join(', '); af.classList.add('hidden'); ap.classList.remove('hidden'); });
+        $('agenda-cancel').addEventListener('click', majAgenda);
+        $('agenda-save').addEventListener('click', () => { localStorage.setItem('agenda_src', $('agenda-input').value); majAgenda(); });
+        $('agenda-input').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('agenda-save').click(); });
+        majAgenda();
+        setInterval(() => { if (af.getAttribute('src')) af.src = af.getAttribute('src'); }, 15 * 60 * 1000);   // rafraîchi toutes les 15 min
+    }
 })();
