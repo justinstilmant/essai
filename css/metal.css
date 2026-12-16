@@ -91,3 +91,16 @@ html #viewer-open{background:var(--r2);color:var(--text)}
 html .tile{border:1px solid var(--line)}
 html .tile:hover{filter:brightness(1.08)}
 html .tile .text-gray-400{color:var(--muted)}
+
+/* ===== Extras : mode conduite, vitesse, carte de nuit ===== */
+#drive-note{display:none;margin-top:.5rem;gap:.5rem;align-items:center;font-size:.8rem;background:rgba(17,24,39,.92);color:#fff;border-radius:.75rem;padding:.4rem .75rem;width:fit-content}
+#drive-note button{background:#2563eb;border-radius:.5rem;padding:.25rem .6rem}
+body.driving #drive-note{display:flex}
+body.driving:not(.passager) #search-input,body.driving:not(.passager) #search-wrap>div:first-child button{opacity:.35;pointer-events:none}
+body.driving .admin-only{display:none!important}
+body.driving .rbtn{width:3.4rem;height:3.4rem;font-size:1.4rem}
+body.driving{--tab-h:5.75rem}
+#speedometer.over{border-color:#dc2626!important;animation:depasse .8s ease-in-out infinite}
+@keyframes depasse{50%{box-shadow:0 0 0 10px rgba(220,38,38,.45)}}
+html.dark #map .maplibregl-canvas{filter:invert(.92) hue-rotate(180deg) brightness(.9) contrast(.9)}
+@media (prefers-reduced-motion:reduce){#speedometer.over{animation:none}}

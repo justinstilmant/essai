@@ -1,11 +1,12 @@
 <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 relative z-20 h-11 flex items-center gap-3 px-3">
- <img src="img/model3.svg" alt="Tesla Model 3" class="h-8 w-auto">
+ <img src="img/tesla.png" alt="Tesla" class="h-7 w-auto">
  <span class="font-bold text-sm">Justin</span><span class="text-[11px] px-2 py-0.5 rounded bg-blue-600/30 text-blue-600 dark:text-blue-400">Model 3 Highland</span>
  <div id="banner-container" class="flex-1 min-w-0 overflow-hidden whitespace-nowrap relative group">
   <div id="banner-text-display" class="animate-marquee font-medium text-blue-600 dark:text-blue-400 inline-block text-sm"><span>Bienvenue Justin ! &nbsp;&bull;&nbsp;</span></div>
   <button onclick="ouvrirModalBandole()" class="admin-only absolute right-0 top-1/2 -translate-y-1/2 opacity-20 hover:opacity-100 bg-gray-800/80 text-white text-xs px-2 py-1 rounded" title="Personnaliser la banderole">⚙️</button>
  </div>
  <div id="live-clock" class="text-sm font-mono font-bold text-blue-600 dark:text-blue-400">--:--:--</div>
+ <button id="theme-auto" onclick="basculerAutoTheme()" class="p-1.5 rounded-lg bg-gray-200 dark:bg-gray-800" title="Jour/nuit automatique">🌓</button>
  <button onclick="toggleDarkMode()" class="p-1.5 rounded-lg bg-gray-200 dark:bg-gray-800" title="Jour / Nuit"><span id="theme-icon">☀️</span></button>
  <button id="admin-gear-btn" onclick="ouvrirMenuCompte()" class="p-1.5 rounded-lg bg-gray-200 dark:bg-gray-800" title="Compte">⚙️</button>
 </header>
