@@ -84,11 +84,11 @@ function initMap() {
 
 function ajouterCouches() {
     const key = getApiKey('tomtom');
-    if (key) {                                  // flux de circulation (vert / orange / rouge)
+    if (key) {                                  // circulation : uniquement les ralentissements (rien sur les routes fluides)
         map.addSource('flow', { type: 'raster', tileSize: 256, maxzoom: 18,
-            tiles: [`https://api.tomtom.com/traffic/map/4/tile/flow/relative/{z}/{x}/{y}.png?key=${key}`] });
-        map.addLayer({ id: 'flow', type: 'raster', source: 'flow', paint: { 'raster-opacity': 0.85 },
-            layout: { visibility: localStorage.getItem('gps_traffic') === 'off' ? 'none' : 'visible' } });
+            tiles: [`https://api.tomtom.com/traffic/map/4/tile/flow/relative-delay/{z}/{x}/{y}.png?key=${key}`] });
+        map.addLayer({ id: 'flow', type: 'raster', source: 'flow', paint: { 'raster-opacity': 0.9 },
+            layout: { visibility: localStorage.getItem('gps_traffic_v2') === 'off' ? 'none' : 'visible' } });
     }
     map.addSource('alt', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });   // itinéraires alternatifs (gris)
     map.addLayer({ id: 'alt-line', type: 'line', source: 'alt', layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -104,7 +104,7 @@ function basculerTrafic() {
     if (!map || !map.getLayer('flow')) { alert("Ajoute ta clé TomTom dans ⚙️ pour afficher la circulation."); return; }
     const on = map.getLayoutProperty('flow', 'visibility') !== 'none';
     map.setLayoutProperty('flow', 'visibility', on ? 'none' : 'visible');
-    localStorage.setItem('gps_traffic', on ? 'off' : 'on');
+    localStorage.setItem('gps_traffic_v2', on ? 'off' : 'on');
 }
 function recentrer() { follow = true; majBoutonRecentrer(); suivreCamera(); }
 function majBoutonRecentrer() { const b = $('btn-recenter'); if (b) b.classList.toggle('hidden', follow); }
