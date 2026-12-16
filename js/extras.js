@@ -185,7 +185,34 @@
     function lancerRecherche() {
         const v = hs.value.trim();
         if (!v || (document.body.classList.contains('driving') && !document.body.classList.contains('passager'))) return;
-        $('search-input').value = v; hs.value = ''; allerA('nav'); rechercherDestination();
+        $('search-input').value = v; hs.value = ''; cacherHome(); allerA('nav'); rechercherDestination();
+    }
+    const hbox = $('home-suggest'); let ht = null;
+    function cacherHome() { if (hbox) { hbox.classList.add('hidden'); hbox.innerHTML = ''; } }
+    if (hs && hbox) {
+        hs.addEventListener('input', () => {
+            clearTimeout(ht);
+            const q = hs.value.trim();
+            if (q.length < 3) { cacherHome(); return; }
+            ht = setTimeout(async () => {
+                await chercherSuggestions(q);              // même service que la carte (propositions Mapbox)
+                if (hs.value.trim() !== q) return;
+                hbox.innerHTML = '';
+                suggestions.forEach((x, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.dataset.i = i; b.textContent = '📍 ' + x.label;
+                    b.className = 'w-full text-left px-5 py-3 text-base truncate border-b last:border-0'; b.style.borderColor = 'var(--line)';
+                    hbox.appendChild(b);
+                });
+                hbox.classList.toggle('hidden', !suggestions.length);
+            }, 250);
+        });
+        hbox.addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-i]'); if (!b) return;
+            choisirSuggestion(suggestions[+b.dataset.i]); hs.value = ''; cacherHome(); allerA('nav');
+        });
+        hs.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') cacherHome(); });
+        document.addEventListener('click', (ev) => { if (!ev.target.closest('#home-search-wrap')) cacherHome(); });
     }
     if (hs) { $('home-search-go').addEventListener('click', lancerRecherche); hs.addEventListener('keydown', (e) => { if (e.key === 'Enter') lancerRecherche(); }); }
     const majParking = () => { const el = $('home-parking'); if (el) el.textContent = get('parking', null) ? 'Position enregistrée : toucher pour y retourner' : 'Touche 🅿️ sur la carte pour l’enregistrer'; };
