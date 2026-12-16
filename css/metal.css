@@ -115,5 +115,3 @@ body:not([data-screen="nav"]) #dock-reduire{display:none}
 body.dock-open #dock-rouvrir{display:none}
 body.driving #dock-reduire,body.driving #dock-rouvrir{padding:.6rem 1.4rem;font-size:1rem}
 
-/* Widget agenda : Google n'a pas de thème sombre, on inverse la page en mode foncé */
-html.dark #agenda-frame{filter:invert(.92) hue-rotate(180deg)}

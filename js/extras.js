@@ -231,23 +231,49 @@
         const o = document.createElement('button');
         o.id = 'dock-rouvrir'; o.type = 'button'; o.textContent = '▴ 🎵 Radio'; o.addEventListener('click', basculerLecteur); nm.appendChild(o);
     }
-    /* ---------- 10. Widget Google Agenda (accueil) ---------- */
-    const af = $('agenda-frame'), ap = $('agenda-setup');
-    const agendas = () => (localStorage.getItem('agenda_src') || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
-    function majAgenda() {
-        const l = agendas();
-        if (!l.length) { af.classList.add('hidden'); ap.classList.remove('hidden'); return; }
-        ap.classList.add('hidden'); af.classList.remove('hidden');
-        const u = 'https://calendar.google.com/calendar/embed?' + l.map((s) => 'src=' + encodeURIComponent(s)).join('&') +
-            '&ctz=Europe%2FBrussels&mode=AGENDA&hl=fr&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&bgcolor=%23ffffff';
-        if (af.getAttribute('src') !== u) af.src = u;
+    /* ---------- 10. Widget Agenda (via un script Google Apps Script) ---------- */
+    const al = $('agenda-list'), ap = $('agenda-setup');
+    const aUrl = () => localStorage.getItem('agenda_url') || '', aTok = () => localStorage.getItem('agenda_token') || '';
+    const heure = (d) => d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
+    function jourLabel(d) {
+        const a = new Date(); a.setHours(0, 0, 0, 0);
+        const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - a) / 864e5);
+        return diff === 0 ? "Aujourd'hui" : diff === 1 ? 'Demain' : d.toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' });
     }
-    if (af && ap) {
-        $('agenda-reglage').addEventListener('click', () => { $('agenda-input').value = agendas().join(', '); af.classList.add('hidden'); ap.classList.remove('hidden'); });
+    function ligneAgenda(x) {
+        const d = new Date(x.debut), row = document.createElement('button');
+        row.type = 'button'; row.className = 'w-full text-left flex gap-3 px-5 py-2 items-stretch';
+        const bar = document.createElement('span'); bar.className = 'w-1.5 rounded'; bar.style.background = x.couleur || '#3b82f6';
+        const t = document.createElement('span'); t.className = 'flex flex-col min-w-0';
+        const h = document.createElement('span'); h.className = 'text-xs'; h.style.color = 'var(--muted)';
+        h.textContent = x.journee ? 'Toute la journée' : heure(d) + ' – ' + heure(new Date(x.fin));
+        const ti = document.createElement('span'); ti.className = 'font-semibold truncate'; ti.textContent = x.titre || '(sans titre)';
+        t.append(h, ti);
+        if (x.lieu) { const l = document.createElement('span'); l.className = 'text-xs truncate'; l.style.color = 'var(--muted)'; l.textContent = '📍 ' + x.lieu; t.appendChild(l);
+            row.addEventListener('click', () => { $('search-input').value = x.lieu; allerA('nav'); rechercherDestination(); }); }
+        row.append(bar, t); return row;
+    }
+    async function majAgenda() {
+        if (!aUrl()) { al.classList.add('hidden'); ap.classList.remove('hidden'); return; }
+        ap.classList.add('hidden'); al.classList.remove('hidden');
+        try {
+            const r = await fetch(aUrl() + (aUrl().includes('?') ? '&' : '?') + 't=' + encodeURIComponent(aTok()) + '&jours=7');
+            const liste = (await r.json()).filter((x) => x.journee || new Date(x.fin) > new Date());
+            al.innerHTML = '';
+            if (!liste.length) { al.innerHTML = '<p class="p-5 text-sm" style="color:var(--muted)">Rien de prévu dans les 7 prochains jours.</p>'; return; }
+            let jour = '';
+            liste.forEach((x) => {
+                const lab = jourLabel(new Date(x.debut));
+                if (lab !== jour) { jour = lab; const h = document.createElement('div'); h.className = 'px-5 pt-4 pb-1 text-sm font-bold capitalize'; h.style.color = 'var(--muted)'; h.textContent = lab; al.appendChild(h); }
+                al.appendChild(ligneAgenda(x));
+            });
+        } catch (err) { al.innerHTML = '<p class="p-5 text-sm">Agenda injoignable : vérifie l’adresse et le mot de passe dans ⚙️.</p>'; }
+    }
+    if (al && ap) {
+        $('agenda-reglage').addEventListener('click', () => { $('agenda-input').value = aUrl(); $('agenda-token').value = aTok(); al.classList.add('hidden'); ap.classList.remove('hidden'); });
         $('agenda-cancel').addEventListener('click', majAgenda);
-        $('agenda-save').addEventListener('click', () => { localStorage.setItem('agenda_src', $('agenda-input').value); majAgenda(); });
-        $('agenda-input').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('agenda-save').click(); });
-        majAgenda();
-        setInterval(() => { if (af.getAttribute('src')) af.src = af.getAttribute('src'); }, 15 * 60 * 1000);   // rafraîchi toutes les 15 min
+        $('agenda-refresh').addEventListener('click', majAgenda);
+        $('agenda-save').addEventListener('click', () => { localStorage.setItem('agenda_url', $('agenda-input').value.trim()); localStorage.setItem('agenda_token', $('agenda-token').value.trim()); majAgenda(); });
+        majAgenda(); setInterval(majAgenda, 10 * 60 * 1000);
     }
 })();
