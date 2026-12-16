@@ -318,19 +318,19 @@ function getLockScreen() {
 function afficherFormulaireConnexion() {
     const lock = getLockScreen();
     lock.innerHTML = `
-        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl flex flex-col gap-4 text-center">
+        <form id="lock-form" method="post" class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl flex flex-col gap-4 text-center">
             <div class="text-3xl">🔒</div>
             <h2 class="text-lg font-bold text-white">Accès protégé</h2>
             <p class="text-xs text-gray-400">Connecte-toi pour accéder à ton tableau de bord.</p>
-            <input type="email" id="lock-email" placeholder="E-mail..." autocomplete="username"
+            <input type="email" id="lock-email" name="email" placeholder="E-mail..." autocomplete="username" autocapitalize="none" spellcheck="false"
                 class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
-            <input type="password" id="lock-password" placeholder="Mot de passe..." autocomplete="current-password"
+            <input type="password" id="lock-password" name="password" placeholder="Mot de passe..." autocomplete="current-password"
                 class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
             <p id="lock-error" class="hidden text-xs text-red-400"></p>
-            <button id="lock-login-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium py-2 rounded-lg transition-colors">
+            <button id="lock-login-btn" type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium py-2 rounded-lg transition-colors">
                 Se connecter
             </button>
-        </div>
+        </form>
     `;
 
     const emailInput = document.getElementById('lock-email');
@@ -350,6 +350,8 @@ function afficherFormulaireConnexion() {
         errorEl.classList.add('hidden');
         try {
             await firebase.auth().signInWithEmailAndPassword(email, pwd);
+            // Demande au navigateur de retenir l'identifiant (là où c'est géré)
+            try { if (window.PasswordCredential) await navigator.credentials.store(new PasswordCredential({ id: email, password: pwd, name: email })); } catch (_) { /* facultatif */ }
             // La suite est gérée par onAuthStateChanged
         } catch (e) {
             console.error("Erreur de connexion :", e);
@@ -362,10 +364,7 @@ function afficherFormulaireConnexion() {
         }
     };
 
-    btn.addEventListener('click', soumettre);
-    [emailInput, pwdInput].forEach(el => el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') soumettre();
-    }));
+    document.getElementById('lock-form').addEventListener('submit', (e) => { e.preventDefault(); soumettre(); });
     emailInput.focus();
 }
 

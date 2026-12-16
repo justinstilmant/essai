@@ -166,7 +166,7 @@
         const m = document.createElement('div'); m.className = 'fixed inset-0 z-[96] bg-black/60 flex items-center justify-center p-4';
         m.innerHTML = `<div class="bg-white dark:bg-gray-900 rounded-2xl p-5 w-full max-w-xl flex flex-col gap-3 text-sm">
           <b class="text-base">🔔 Alertes et boutons Home Assistant</b>
-          <label>Jeton d'accès longue durée<input id="x-tok" type="password" class="w-full rounded-lg px-3 py-2 mt-1"></label>
+          <label>Jeton d'accès longue durée<input id="x-tok" type="text" style="-webkit-text-security:disc" autocomplete="off" data-lpignore="true" class="w-full rounded-lg px-3 py-2 mt-1"></label>
           <label>Alertes (une par ligne) : entité | texte | état qui déclenche<textarea id="x-al" rows="3" class="w-full rounded-lg px-3 py-2 mt-1" placeholder="cover.garage | Garage ouvert | open"></textarea></label>
           <label>Boutons rapides : entité | texte | icône<textarea id="x-qk" rows="3" class="w-full rounded-lg px-3 py-2 mt-1" placeholder="cover.garage | Garage | 🚗"></textarea></label>
           <p class="text-xs" style="color:var(--muted)">Home Assistant doit autoriser ce site (cors_allowed_origins dans configuration.yaml).</p>

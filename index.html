@@ -38,7 +38,7 @@
     <div id="agenda-setup" class="p-5 flex flex-col gap-3 overflow-y-auto">
      <p class="text-sm">Colle l’adresse de ton script Google Agenda et le mot de passe choisi dans le script.</p>
      <input id="agenda-input" type="text" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" class="tile rounded-xl px-4 py-3 text-base outline-none">
-     <input id="agenda-token" type="password" autocomplete="off" placeholder="Mot de passe du script" class="tile rounded-xl px-4 py-3 text-base outline-none">
+     <input id="agenda-token" type="text" style="-webkit-text-security:disc" autocomplete="off" data-lpignore="true" placeholder="Mot de passe du script" class="tile rounded-xl px-4 py-3 text-base outline-none">
      <div class="flex gap-2"><button id="agenda-save" type="button" class="bg-blue-600 text-white rounded-xl px-6 py-3 font-bold">Afficher</button><button id="agenda-cancel" type="button" class="tile rounded-xl px-5 py-3">Annuler</button></div>
     </div>
    </section>
