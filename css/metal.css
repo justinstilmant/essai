@@ -104,3 +104,5 @@ body.driving{--tab-h:5.75rem}
 @keyframes depasse{50%{box-shadow:0 0 0 10px rgba(220,38,38,.45)}}
 html.dark #map .maplibregl-canvas{filter:invert(.92) hue-rotate(180deg) brightness(.9) contrast(.9)}
 @media (prefers-reduced-motion:reduce){#speedometer.over{animation:none}}
+
+body.driving:not(.passager) #home-search,body.driving:not(.passager) #home-search-go{opacity:.35;pointer-events:none}

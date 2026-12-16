@@ -27,6 +27,7 @@
         document.body.classList.toggle('driving', enRoute);
         const bloque = enRoute && !document.body.classList.contains('passager');
         const inp = $('search-input'); if (inp) inp.readOnly = bloque;
+        const hs = $('home-search'); if (hs) hs.readOnly = bloque;
     }, 1000);
 
     /* ---------- 2. Alerte de vitesse ---------- */
@@ -178,4 +179,17 @@
     const cfg = $('btn-ha-config');
     if (cfg) { const b = document.createElement('button'); b.className = 'rbtn'; b.textContent = '🔔'; b.title = 'Alertes et boutons rapides'; b.addEventListener('click', reglagesHA); cfg.after(b); }
     boutonsRapides(); surveiller(); setInterval(surveiller, 30000);
+
+    /* ---------- 8. Accueil : recherche, voiture garée ---------- */
+    const hs = $('home-search');
+    function lancerRecherche() {
+        const v = hs.value.trim();
+        if (!v || (document.body.classList.contains('driving') && !document.body.classList.contains('passager'))) return;
+        $('search-input').value = v; hs.value = ''; allerA('nav'); rechercherDestination();
+    }
+    if (hs) { $('home-search-go').addEventListener('click', lancerRecherche); hs.addEventListener('keydown', (e) => { if (e.key === 'Enter') lancerRecherche(); }); }
+    const majParking = () => { const el = $('home-parking'); if (el) el.textContent = get('parking', null) ? 'Position enregistrée : toucher pour y retourner' : 'Touche 🅿️ sur la carte pour l’enregistrer'; };
+    majParking(); document.addEventListener('click', () => setTimeout(majParking, 300));
+    const tp = document.querySelector('[data-parking]');
+    if (tp) tp.addEventListener('click', () => { const p = get('parking', null); if (!p) return toast("Aucune position enregistrée : va sur la carte et touche 🅿️"); allerA('nav'); naviguerVers('Ma voiture', p.lat, p.lon); });
 })();
