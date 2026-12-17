@@ -69,9 +69,9 @@
             const moyen = t.enforcement === 'average_speed';
             data.push({ id: el.id, lat: el.lat, lon: el.lon, limite, moyen });
             const pin = document.createElement('div');
-            pin.textContent = '📷';
-            pin.style.cssText = 'font-size:15px;background:#fff;border:3px solid #dc2626;border-radius:8px;width:30px;height:30px;' +
-                'display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer';
+            pin.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M12 12m-3.2 0a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 1 0-6.4 0M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>';
+            pin.style.cssText = 'width:26px;height:26px;border-radius:50%;background:#991b1b;border:2px solid #fff;' +
+                'display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:pointer';
             markers.push(new maplibregl.Marker({ element: pin }).setLngLat([el.lon, el.lat])
                 .setPopup(new maplibregl.Popup({ offset: 16 })
                     .setText(`Radar ${moyen ? 'tronçon' : 'fixe'}${limite ? ' · ' + limite + ' km/h' : ''}`)).addTo(map));
@@ -82,7 +82,31 @@
                 return { ...rd, off: r.d, along: alongDe(r) };
             }).filter(rd => rd.off < 60).sort((a, b) => a.along - b.along);
         }
+        majZones();
         majInfo();
+    }
+
+    /* ---------- Zones de 150 m autour des radars (plus marquées à moins de 500 m) ---------- */
+    let zonesKey = '';
+    function cercle(lon, lat, r) {
+        const pts = [], dLat = r / 110540, dLon = r / (111320 * Math.cos(lat * Math.PI / 180));
+        for (let i = 0; i <= 40; i++) { const a = i / 40 * 2 * Math.PI; pts.push([lon + dLon * Math.cos(a), lat + dLat * Math.sin(a)]); }
+        return pts;
+    }
+    function majZones(proches = new Set()) {
+        const cle = data.map(rd => rd.id + (proches.has(rd.id) ? '!' : '')).join(',');
+        if (cle === zonesKey && map.getSource('radars-zone')) return;
+        const fc = { type: 'FeatureCollection', features: data.map(rd => ({ type: 'Feature', properties: { p: proches.has(rd.id) ? 1 : 0 },
+            geometry: { type: 'Polygon', coordinates: [cercle(rd.lon, rd.lat, 150)] } })) };
+        if (!map.getSource('radars-zone')) {
+            if (!map.getLayer('alt-line')) return;                       // la carte n'est pas encore prête : on réessaiera
+            map.addSource('radars-zone', { type: 'geojson', data: fc });
+            map.addLayer({ id: 'radars-zone-fill', type: 'fill', source: 'radars-zone',
+                paint: { 'fill-color': '#dc2626', 'fill-opacity': ['case', ['==', ['get', 'p'], 1], 0.35, 0.14] } }, 'alt-line');
+            map.addLayer({ id: 'radars-zone-line', type: 'line', source: 'radars-zone',
+                paint: { 'line-color': '#dc2626', 'line-width': 1.5, 'line-opacity': 0.8 } }, 'alt-line');
+        } else map.getSource('radars-zone').setData(fc);
+        zonesKey = cle;
     }
 
     /* ---------- Alertes vocales ---------- */
@@ -92,6 +116,7 @@
     }
     function annoncer() {
         if (!actif() || !data.length || !pos) return;
+        majZones(new Set(data.filter(rd => hav([pos.lon, pos.lat], [rd.lon, rd.lat]) < 500).map(rd => rd.id)));
         const now = Date.now();
         if (typeof nav !== 'undefined' && nav && nav.radars) {
             nav.radars.forEach(rd => {
@@ -127,7 +152,7 @@
         b.onclick = () => {
             const on = actif();
             localStorage.setItem('gps_radars', on ? 'off' : 'on');
-            if (on) { markers.forEach(m => m.remove()); markers = []; data = []; if (typeof nav !== 'undefined' && nav) nav.radars = []; majInfo(); }
+            if (on) { markers.forEach(m => m.remove()); markers = []; data = []; if (typeof nav !== 'undefined' && nav) nav.radars = []; majZones(); majInfo(); }
             else charger(true);
         };
         const ref = document.querySelector('button[title="Afficher/masquer les Superchargeurs"]');

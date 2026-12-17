@@ -233,7 +233,12 @@
     }
     /* ---------- 10. Widget Agenda (via un script Google Apps Script) ---------- */
     const al = $('agenda-list'), ap = $('agenda-setup');
-    const aUrl = () => localStorage.getItem('agenda_url') || '', aTok = () => localStorage.getItem('agenda_token') || '';
+    // Valeurs par défaut écrites dans le code : plus rien à régler dans le navigateur de la voiture.
+    // (Ce qui est saisi dans ⚙️ reste prioritaire.)
+    const AGENDA_URL_DEFAUT = 'https://script.google.com/macros/s/AKfycbzRJim8BDmmKRpR9QP2R5qST0e4acfnPPTsvdDi2LWPdDp3WYOB8JkYd7L_TUnZCm5Y/exec';
+    const AGENDA_TOKEN_DEFAUT = '1Severine!!!';   // mot de passe du script Google (doit être identique à TOKEN dans le script)
+    const aUrl = () => localStorage.getItem('agenda_url') || AGENDA_URL_DEFAUT;
+    const aTok = () => localStorage.getItem('agenda_token') || AGENDA_TOKEN_DEFAUT;
     const heure = (d) => d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
     function jourLabel(d) {
         const a = new Date(); a.setHours(0, 0, 0, 0);
@@ -282,4 +287,38 @@
         $('agenda-save').addEventListener('click', () => { localStorage.setItem('agenda_url', $('agenda-input').value.trim()); localStorage.setItem('agenda_token', $('agenda-token').value.trim()); majAgenda(); });
         majAgenda(); setInterval(majAgenda, 10 * 60 * 1000);
     }
+    /* ---------- 11. Radar de pluie (RainViewer, sans clé) ---------- */
+    const pluieActive = () => localStorage.getItem('gps_pluie') !== 'off';
+    const credit = document.createElement('a');
+    credit.href = 'https://www.rainviewer.com'; credit.target = '_blank'; credit.rel = 'noopener noreferrer';
+    credit.textContent = 'Radar : RainViewer'; credit.className = 'absolute right-1 bottom-0 z-10 text-[10px] px-1 rounded bg-black/50 text-white';
+    if ($('nav-map')) $('nav-map').appendChild(credit);
+    let btnPluie = null;
+    function appliquerPluie() {
+        const on = pluieActive();
+        if (map.getLayer('pluie')) map.setLayoutProperty('pluie', 'visibility', on ? 'visible' : 'none');
+        credit.style.display = on ? '' : 'none';
+        if (btnPluie) btnPluie.style.opacity = on ? 1 : 0.5;
+    }
+    async function majPluie() {
+        try {
+            const j = await (await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+            const f = j.radar.past[j.radar.past.length - 1];                 // image radar la plus récente
+            const u = `${j.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`;
+            if (map.getSource('pluie')) map.getSource('pluie').setTiles([u]);
+            else {
+                map.addSource('pluie', { type: 'raster', tiles: [u], tileSize: 256, maxzoom: 7 });
+                map.addLayer({ id: 'pluie', type: 'raster', source: 'pluie', paint: { 'raster-opacity': 0.7 } }, map.getLayer('alt-line') ? 'alt-line' : undefined);
+            }
+            appliquerPluie();
+        } catch (err) { console.warn('Radar de pluie', err); }
+    }
+    if (rail) {
+        btnPluie = document.createElement('button'); btnPluie.className = 'rbtn'; btnPluie.textContent = '🌧️'; btnPluie.title = 'Radar de pluie';
+        btnPluie.addEventListener('click', () => { localStorage.setItem('gps_pluie', pluieActive() ? 'off' : 'on'); appliquerPluie(); });
+        rail.appendChild(btnPluie);
+    }
+    const attPluie = setInterval(() => {
+        if (typeof map !== 'undefined' && map && map.isStyleLoaded() && map.getLayer('alt-line')) { clearInterval(attPluie); majPluie(); setInterval(majPluie, 5 * 60 * 1000); }
+    }, 1000);
 })();
