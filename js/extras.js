@@ -258,9 +258,15 @@
         ap.classList.add('hidden'); al.classList.remove('hidden');
         try {
             const r = await fetch(aUrl() + (aUrl().includes('?') ? '&' : '?') + 't=' + encodeURIComponent(aTok()) + '&jours=7');
-            const liste = (await r.json()).filter((x) => x.journee || new Date(x.fin) > new Date());
+            const rep = await r.json();
+            if (rep.erreur) { al.innerHTML = '<p class="p-5 text-sm">Mot de passe refusé : il doit être identique à celui écrit dans le script (⚙️).</p>'; return; }
+            const liste = (Array.isArray(rep) ? rep : (rep.evenements || [])).filter((x) => x.journee || new Date(x.fin) > new Date());
             al.innerHTML = '';
-            if (!liste.length) { al.innerHTML = '<p class="p-5 text-sm" style="color:var(--muted)">Rien de prévu dans les 7 prochains jours.</p>'; return; }
+            if (!liste.length) {
+                const p = document.createElement('p'); p.className = 'p-5 text-sm'; p.style.color = 'var(--muted)';
+                p.textContent = 'Rien de prévu dans les 7 prochains jours.' + (rep.agendas ? ' Agendas lus : ' + (rep.agendas.join(', ') || 'aucun') + '.' : ' (Mets à jour le script pour voir quels agendas sont lus.)');
+                al.innerHTML = ''; al.appendChild(p); return;
+            }
             let jour = '';
             liste.forEach((x) => {
                 const lab = jourLabel(new Date(x.debut));
